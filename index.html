@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sevdiklerinize en güzel çiçeklerle mutluluk gönderin. Özenle hazırlanan buketler, özel gün aranjmanları ve hızlı sipariş.">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>Flora | Her Çiçekte Bir Hikâye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{--green:#294b3c;--green2:#416b55;--cream:#f7f4ef;--pink:#e9b9b0;--ink:#24342c;--muted:#718077;--white:#fff;--line:#e8e5dd}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    img{display:block;width:100%;object-fit:cover}
+    .container{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topbar{background:var(--green);color:#fff;text-align:center;padding:9px 15px;font-size:12px;letter-spacing:.08em}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(41,75,60,.08)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font:700 30px 'Playfair Display',serif;letter-spacing:-1px;color:var(--green)}
+    .logo span{color:#c98279}
+    .navlinks{display:flex;gap:34px;align-items:center;font-size:13px;font-weight:600}
+    .navlinks a:hover{color:#b66f67}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#fff;padding:14px 22px;border-radius:3px;font-size:13px;font-weight:700;transition:.25s;border:1px solid var(--green)}
+    .nav-cta:hover,.btn:hover{background:var(--green2);transform:translateY(-2px)}
+    .menu-btn{display:none;background:none;border:0;font-size:23px;color:var(--green)}
+    .hero{padding:55px 0 75px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:55px}
+    .eyebrow{color:#b66f67;text-transform:uppercase;letter-spacing:.19em;font-size:11px;font-weight:700;margin-bottom:18px}
+    h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+    h1{font-size:clamp(44px,5.6vw,73px);line-height:1.08;letter-spacing:-2px;color:var(--green);max-width:590px}
+    h1 em{font-weight:500;color:#bd8178}
+    .hero-copy{color:var(--muted);font-size:15px;max-width:430px;margin:23px 0 30px}
+    .hero-actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+    .btn-outline{background:transparent;color:var(--green)}
+    .btn-outline:hover{background:var(--green);color:#fff}
+    .hero-note{display:flex;align-items:center;gap:12px;margin-top:34px;color:var(--muted);font-size:12px}
+    .avatars{display:flex}.avatars img{width:29px;height:29px;border-radius:50%;border:2px solid var(--cream);margin-right:-8px}
+    .hero-photo{height:555px;position:relative}
+    .hero-photo>img{height:100%;border-radius:48% 48% 4px 4px}
+    .photo-tag{position:absolute;bottom:28px;left:-30px;background:#fff;padding:17px 21px;box-shadow:0 12px 35px #24342c18;font:italic 16px 'Playfair Display',serif;color:var(--green)}
+    .photo-tag small{display:block;font:600 9px 'DM Sans';letter-spacing:.15em;text-transform:uppercase;color:#b66f67;margin-bottom:4px}
+    .section{padding:86px 0}
+    .section-head{text-align:center;max-width:590px;margin:0 auto 42px}
+    .section-head h2{font-size:clamp(34px,4vw,48px);color:var(--green);line-height:1.15}
+    .section-head p{color:var(--muted);font-size:14px;margin-top:13px}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .category{position:relative;height:310px;overflow:hidden}
+    .category img{height:100%;transition:transform .5s}
+    .category:hover img{transform:scale(1.06)}
+    .category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#14271fbb)}
+    .category-label{position:absolute;z-index:1;bottom:22px;left:22px;color:#fff}
+    .category-label h3{font-size:24px}.category-label span{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+    .products{background:#fff}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .product-card{background:#faf9f6}
+    .product-img{height:330px;position:relative;overflow:hidden}
+    .product-img img{height:100%;transition:transform .45s}
+    .product-card:hover .product-img img{transform:scale(1.05)}
+    .tag{position:absolute;top:15px;left:15px;background:#fff;padding:7px 11px;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+    .product-info{padding:19px 20px 22px}
+    .product-info h3{font-size:22px;color:var(--green)}
+    .product-info p{font-size:12px;color:var(--muted);margin:5px 0 14px}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between}
+    .price{font-weight:700;color:var(--green);font-size:15px}
+    .order-link{font-size:12px;font-weight:700;color:#b66f67}
+    .order-link i{margin-left:5px}
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+    .story-image{height:490px;position:relative}
+    .story-image img{height:100%}
+    .story-image:before{content:"";position:absolute;left:-14px;bottom:-14px;width:70%;height:70%;border:1px solid #c98e83;z-index:-1}
+    .story-text h2{font-size:clamp(36px,4vw,51px);line-height:1.14;color:var(--green)}
+    .story-text p{font-size:14px;color:var(--muted);margin:20px 0 27px}
+    .features{background:#eaece4;padding:48px 0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+    .feature{display:flex;gap:16px;align-items:center}
+    .feature i{font-size:23px;color:#b77d73}
+    .feature h3{font:700 14px 'DM Sans';color:var(--green)}
+    .feature p{font-size:11px;color:var(--muted);margin-top:3px}
+    .contact{background:var(--green);color:#fff;padding:78px 0}
+    .contact-grid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px}
+    .contact .eyebrow{color:#e7b6ad}
+    .contact h2{font-size:clamp(36px,4vw,53px);line-height:1.12;max-width:650px}
+    .contact p{color:#d4dfd7;font-size:14px;margin-top:13px}
+    .contact .btn{background:#f0c8bf;border-color:#f0c8bf;color:var(--green);white-space:nowrap}
+    footer{background:#203b30;color:#d7e0d9;padding:30px 0}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .footer-logo{font:700 25px 'Playfair Display';color:#fff}
+    .footer-logo span{color:#e4aaa1}
+    .footer-small{font-size:11px;color:#aabbb0}
+    .socials{display:flex;gap:17px;font-size:16px}
+    .wa-float{position:fixed;right:22px;bottom:22px;z-index:30;width:56px;height:56px;border-radius:50%;background:#20bd68;color:white;display:grid;place-items:center;font-size:27px;box-shadow:0 8px 24px #0002}
+    @media(max-width:850px){.navlinks{gap:18px}.hero-grid{gap:30px}.hero-photo{height:460px}.categories{grid-template-columns:repeat(2,1fr)}.category{height:280px}.story{gap:35px}.product-img{height:270px}}
+    @media(max-width:650px){.container{width:min(100% - 32px,520px)}.topbar{font-size:10px}.nav{height:68px}.menu-btn{display:block}.nav-cta{display:none}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:22px 25px 27px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.hero{padding:35px 0 55px}.hero-grid{grid-template-columns:1fr;gap:35px}.hero-photo{height:420px;margin-left:18px}.photo-tag{left:-18px}.hero-copy{font-size:14px}.section{padding:65px 0}.categories{gap:12px}.category{height:230px}.category-label{left:14px;bottom:15px}.category-label h3{font-size:20px}.product-grid{grid-template-columns:1fr;gap:18px}.product-img{height:350px}.story{grid-template-columns:1fr;gap:38px}.story-image{height:370px;margin:0 12px}.feature-grid{grid-template-columns:1fr;gap:24px}.contact-grid{grid-template-columns:1fr}.contact .btn{width:max-content}.footer-row{flex-direction:column;text-align:center}.socials{justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="topbar">GÜNÜNÜZÜ GÜZELLEŞTİREN KÜÇÜK BİR DOKUNUŞ · HER GÜN TAZE ÇİÇEKLER</div>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#anasayfa">flora<span>.</span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#anasayfa">Ana Sayfa</a><a href="#koleksiyon">Koleksiyon</a><a href="#hikayemiz">Hikâyemiz</a><a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="nav-cta" href="tel:05461396444"><i class="fa-solid fa-phone"></i> Bizi Arayın</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Doğadan ilham, sevgiyle tasarım</div>
+          <h1>Her çiçekte <em>bir hikâye,</em> her bukette bir gülümseme.</h1>
+          <p class="hero-copy">En özel anlarınıza eşlik edecek taptaze çiçekler ve özenle hazırlanan aranjmanlarla duygularınızı en güzel şekilde anlatın.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#koleksiyon">Koleksiyonu Keşfet <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-outline" href="https://wa.me/905461396444" target="_blank" rel="noopener">WhatsApp'tan Sipariş</a>
+          </div>
+          <div class="hero-note">
+            <div class="avatars">
+              <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=80&h=80&fit=crop" alt="">
+              <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=80&h=80&fit=crop" alt="">
+              <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=80&h=80&fit=crop" alt="">
+            </div>
+            <span>Her özel ana sevgiyle eşlik ediyoruz.</span>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000&auto=format&fit=crop&q=85" alt="Pembe ve beyaz taze çiçeklerden oluşan zarif buket">
+          <div class="photo-tag"><small>Biraz mutluluk gönderin</small>Çiçeklerin dili evrenseldir.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="koleksiyon">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Sizin için seçtiklerimiz</div><h2>Her ana özel bir güzellik</h2><p>İçinizden geleni anlatacak, özenle seçilmiş çiçek koleksiyonlarımızı keşfedin.</p></div>
+        <div class="categories">
+          <a class="category" href="#urunler"><img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=700&auto=format&fit=crop&q=80" alt="Gül buketleri"><div class="category-label"><span>Zamansız klasik</span><h3>Gül Buketleri</h3></div></a>
+          <a class="category" href="#urunler"><img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=700&auto=format&fit=crop&q=80" alt="Renkli mevsim çiçekleri"><div class="category-label"><span>Renkli ve neşeli</span><h3>Mevsim Çiçekleri</h3></div></a>
+          <a class="category" href="#urunler"><img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700&auto=format&fit=crop&q=80" alt="Özel tasarım aranjman"><div class="category-label"><span>Size özel</span><h3>Aranjmanlar</h3></div></a>
+          <a class="category" href="#urunler"><img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=700&auto=format&fit=crop&q=80" alt="Minimal çiçek buketi"><div class="category-label"><span>İnce düşünülmüş</span><h3>Minimal Buketler</h3></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="urunler">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Flora favorileri</div><h2>En sevilen buketler</h2><p>Her biri sevgiyle hazırlanan tasarımlarımızdan ilham alın. Sipariş ve fiyat bilgisi için bize ulaşın.</p></div>
+        <div class="product-grid">
+          <article class="product-card"><div class="product-img"><img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=800&auto=format&fit=crop&q=85" alt="Kırmızı gül buketi"><span class="tag">Çok sevilen</span></div><div class="product-info"><h3>Kırmızı Tutku</h3><p>Sevginizi anlatmanın en zarif yolu.</p><div class="product-bottom"><span class="price">Fiyat için arayın</span><a class="order-link" href="https://wa.me/905461396444?text=K%C4%B1rm%C4%B1z%C4%B1%20Tutku%20buketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">Sipariş ver <i class="fa-solid fa-arrow-right"></i></a></div></div></article>
+          <article class="product-card"><div class="product-img"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&auto=format&fit=crop&q=85" alt="Pembe beyaz çiçek buketi"><span class="tag">Yeni favori</span></div><div class="product-info"><h3>Pastel Rüya</h3><p>Yumuşak tonlar, tatlı bir sürpriz.</p><div class="product-bottom"><span class="price">Fiyat için arayın</span><a class="order-link" href="https://wa.me/905461396444?text=Pastel%20R%C3%BCya%20buketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">Sipariş ver <i class="fa-solid fa-arrow-right"></i></a></div></div></article>
+          <article class="product-card"><div class="product-img"><img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=800&auto=format&fit=crop&q=85" alt="Renkli mevsim çiçekleri"><span class="tag">Özel tasarım</span></div><div class="product-info"><h3>Bahçe Esintisi</h3><p>Doğanın renklerinden ilham alan aranjman.</p><div class="product-bottom"><span class="price">Fiyat için arayın</span><a class="order-link" href="https://wa.me/905461396444?text=Bah%C3%A7e%20Esintisi%20aranjman%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">Sipariş ver <i class="fa-solid fa-arrow-right"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hikayemiz">
+      <div class="container story">
+        <div class="story-image"><img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=900&auto=format&fit=crop&q=85" alt="Çiçek hazırlayan eller ve taze çiçekler"></div>
+        <div class="story-text"><div class="eyebrow">Biraz sevgi, bolca çiçek</div><h2>Güzellik, en küçük detaylarda saklı.</h2><p>Bizim için çiçek yalnızca bir hediye değil; bazen bir teşekkür, bazen kocaman bir özür, bazen de sebepsiz bir mutluluk. Her buketi tazeliğine, renk uyumuna ve hissettirdiklerine dikkat ederek hazırlıyoruz.</p><p>Doğum günlerinden yıldönümlerine, yeni başlangıçlardan içten bir “seni düşündüm” demeye kadar her anınızda yanınızdayız.</p><a class="btn" href="https://wa.me/905461396444" target="_blank" rel="noopener">Bize Ulaşın <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+    </section>
+
+    <section class="features"><div class="container feature-grid">
+      <div class="feature"><i class="fa-solid fa-seedling"></i><div><h3>Özenle seçilmiş çiçekler</h3><p>Tazelik ve kaliteye önem veriyoruz.</p></div></div>
+      <div class="feature"><i class="fa-solid fa-heart"></i><div><h3>Sevgiyle hazırlanan tasarımlar</h3><p>Her bukette küçük bir mutluluk.</p></div></div>
+      <div class="feature"><i class="fa-solid fa-message"></i><div><h3>Kolay sipariş</h3><p>Telefon veya WhatsApp üzerinden bize ulaşın.</p></div></div>
+    </div></section>
+
+    <section class="contact" id="iletisim"><div class="container contact-grid">
+      <div><div class="eyebrow">Bir buket mutluluk çok yakınınızda</div><h2>Bugün birinin yüzünde gülümseme açtırın.</h2><p>Sipariş, özel tasarım ve bilgi almak için hemen bizimle iletişime geçin.</p></div>
+      <a class="btn" href="tel:05461396444"><i class="fa-solid fa-phone"></i> 0546 139 64 44</a>
+    </div></section>
+  </main>
+  <footer><div class="container footer-row"><a class="footer-logo" href="#anasayfa">flora<span>.</span></a><div class="footer-small">© <span id="year"></span> Flora Çiçek. Tüm hakları saklıdır.</div><div class="socials"><a href="https://wa.me/905461396444" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a><a href="tel:05461396444" aria-label="Telefon"><i class="fa-solid fa-phone"></i></a></div></div></footer>
+  <a class="wa-float" href="https://wa.me/905461396444" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişime geç"><i class="fa-brands fa-whatsapp"></i></a>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navlinks=document.getElementById('navlinks');
+    menuBtn.addEventListener('click',()=>{navlinks.classList.toggle('open');menuBtn.innerHTML=navlinks.classList.contains('open')?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
+    navlinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navlinks.classList.remove('open')));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
